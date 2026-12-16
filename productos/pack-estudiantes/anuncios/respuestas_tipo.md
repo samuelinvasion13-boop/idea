@@ -18,4 +18,4 @@ La plantilla es orientativa. Cada centro puede redondear de forma distinta; en l
 Los porcentajes, mínimos y ponderaciones están en un bloque de parámetros que puedes editar. Comprueba la normativa vigente de tu comunidad y las ponderaciones de tu universidad.
 
 **Quiero que me devuelvan el dinero**
-Al ser un producto digital no hay devoluciones, pero si el archivo tiene algún fallo o no es lo que describe el anuncio, escríbeme y lo resolvemos.
+Las devoluciones se rigen por la política de la tienda en Etsy [revisar con un asesor el desistimiento en descargas digitales]. Si el archivo tiene algún fallo o no es lo que describe el anuncio, escríbeme y lo resolvemos.

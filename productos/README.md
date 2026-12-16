@@ -31,6 +31,9 @@ La web de la idea B está en `../web-calculadora/index.html` (un solo archivo, s
 5. **Declaración de uso de IA en Etsy:** las plantillas y los textos se han hecho con ayuda de IA. Etsy tiene normas sobre declararlo y las fuentes que encontré no coinciden en cómo.
    Leed la política vigente en el editor de Etsy y ajustad la frase del apartado «Transparencia» de cada anuncio.
 
+## Antes de nada: lo legal
+Leed `../LEGAL.md`. **No publiquéis ni cobréis hasta haber hablado con un gestor o el CADE.** Con ventas de 30–40 €/mes, una cuota de autónomo (desde 80 €/mes) se come todo el beneficio.
+
 ## Cómo publicarlo (lo hace un adulto de la familia, titular de la cuenta)
 1. Un padre, madre o tutor abre la cuenta de vendedor a su nombre (Etsy no admite menores como titulares; el menor puede ayudar, pero la cuenta, el cobro y los impuestos son del adulto).
 2. Consultad con un gestor las obligaciones fiscales de los ingresos antes de empezar a cobrar.

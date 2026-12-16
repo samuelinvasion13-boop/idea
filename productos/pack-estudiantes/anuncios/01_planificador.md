@@ -40,7 +40,7 @@ IMPORTANTE
 - Compatible con Microsoft Excel y LibreOffice. [Añadir aquí Google Sheets solo después de probarlo]
 - Las herramientas de notas y de la PAU son orientativas y no oficiales. Comprueba siempre la normativa vigente de tu comunidad y las notas de corte y ponderaciones oficiales de tu universidad.
 - Uso personal. No se permite revender, compartir ni redistribuir los archivos.
-- Al ser un producto digital descargable no admite devoluciones, pero si hay algún problema con el archivo escríbeme y lo solucionamos.
+- Devoluciones: se rigen por la política de la tienda en Etsy. Si hay algún problema con el archivo, escríbeme y lo solucionamos. [Revisar con un asesor cómo tratar el desistimiento en descargas digitales]
 
 TRANSPARENCIA
 Las plantillas y los textos de este anuncio se han creado con ayuda de herramientas de inteligencia artificial y se han revisado antes de publicarlos. [Ajusta esta frase a lo que exija Etsy en el momento de publicar]

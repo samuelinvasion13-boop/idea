@@ -155,6 +155,7 @@ Todo ello compatible con estudiar si dedicas **5–8 horas a la semana**.
 |---|---|
 | `leads/` | Negocios de Fines (Almería) sin web propia detectada + descartados. Faltan por confirmar en Google Maps |
 | `productos/` | **Pack del estudiante** listo para vender: 3 plantillas Excel, PDF imprimible, imágenes y anuncios. Leed `productos/README.md` antes de publicar |
+| `LEGAL.md` | Resumen legal y fiscal (España) con fuentes, dudas abiertas y preguntas para el gestor o el CADE |
 | `web-calculadora/` | Prototipo de web con la calculadora de nota de acceso (idea B: web de herramientas con anuncios) |
 
 Todo lo que no se ha podido comprobar está listado, con su motivo, en `productos/README.md`.
