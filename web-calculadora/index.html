@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de nota de acceso a la universidad (PAU): nota de admisión y nota de corte</title>
+<meta name="description" content="Calcula gratis tu nota de acceso y de admisión a la universidad: media de Bachillerato, fase de acceso y materias de la fase de admisión. Compárala con la nota de corte de tu grado.">
+<style>
+  :root{--navy:#1F3A5F;--blue:#2E6FD8;--bg:#f4f7fc;--ok:#2E8B57;--bad:#C0392B}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,"Liberation Sans",sans-serif;background:var(--bg);color:#17283d;line-height:1.45}
+  header{background:var(--navy);color:#fff;padding:28px 16px;text-align:center}
+  header h1{margin:0 0 6px;font-size:1.7rem}header p{margin:0;opacity:.85}
+  main{max-width:880px;margin:0 auto;padding:18px 14px 60px}
+  section{background:#fff;border-radius:14px;padding:20px 22px;margin:16px 0;box-shadow:0 2px 10px rgba(31,58,95,.08)}
+  h2{margin:0 0 14px;font-size:1.15rem;color:var(--navy)}
+  .row{display:flex;gap:12px;align-items:center;margin:9px 0;flex-wrap:wrap}
+  .row label{flex:1 1 260px}
+  input,select{font:inherit;padding:9px 10px;border:1px solid #b8c4d6;border-radius:8px;width:120px;text-align:center;background:#fffbe0}
+  input.name{width:100%;text-align:left}
+  .grid4{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;align-items:center}
+  .grid4 b{font-size:.85rem;color:var(--navy)}
+  .res{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #e3e9f2}
+  .res:last-child{border-bottom:0}.res strong{font-size:1.1rem}
+  .big{font-size:1.5rem!important;color:var(--navy)}
+  .ok{color:var(--ok)}.bad{color:var(--bad)}
+  .msg{padding:12px 14px;border-radius:10px;margin-top:10px;font-weight:bold}
+  .msg.ok{background:#e6f4ec}.msg.bad{background:#fbe9e7}.msg.info{background:#eaf1fb;color:var(--navy);font-weight:normal}
+  small,.note{color:#5b6c82;font-size:.85rem}
+  footer{max-width:880px;margin:0 auto;padding:0 14px 40px;color:#5b6c82;font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Calculadora de nota de acceso a la universidad (PAU)</h1>
+  <p>Nota de acceso, nota de admisión (hasta 14) y nota de corte</p>
+</header>
+<main>
+  <section>
+    <h2>1. Tu calificación de acceso</h2>
+    <div class="row"><label for="nmb">Nota media de Bachillerato (0 a 10)</label><input id="nmb" inputmode="decimal" value="8,35"></div>
+    <div class="row"><label for="ex1">Ejercicio 1 de la fase de acceso</label><input id="ex1" inputmode="decimal" value="7,5"></div>
+    <div class="row"><label for="ex2">Ejercicio 2 de la fase de acceso</label><input id="ex2" inputmode="decimal" value="8"></div>
+    <div class="row"><label for="ex3">Ejercicio 3 de la fase de acceso</label><input id="ex3" inputmode="decimal" value="6,75"></div>
+    <div class="row"><label for="ex4">Ejercicio 4 de la fase de acceso</label><input id="ex4" inputmode="decimal" value="7,25"></div>
+  </section>
+
+  <section>
+    <h2>2. Fase de admisión (voluntaria)</h2>
+    <p class="note">Cuentan las 2 mejores aportaciones (nota × ponderación) de las materias con nota igual o superior a 5. La ponderación depende del grado y la universidad.</p>
+    <div class="grid4"><b>Materia</b><b>Nota (0 a 10)</b><b>Ponderación</b></div>
+    <div id="vol"></div>
+  </section>
+
+  <section>
+    <h2>3. Nota de corte del grado</h2>
+    <div class="row"><label for="corte">Nota de corte (opcional)</label><input id="corte" inputmode="decimal" value="10,5"></div>
+  </section>
+
+  <section aria-live="polite">
+    <h2>Resultado</h2>
+    <div id="out"></div>
+  </section>
+
+  <section>
+    <h2>4. ¿Qué nota necesito en la fase de acceso?</h2>
+    <div class="row"><label for="obj">Calificación de acceso que quiero conseguir</label><input id="obj" inputmode="decimal" value="8"></div>
+    <div id="out2"></div>
+  </section>
+</main>
+<footer>
+  <p><b>Herramienta orientativa, no oficial.</b> Usa los valores de referencia: calificación de acceso = 60 % Bachillerato + 40 % fase de acceso (mínimo 4 en la fase y 5 en total); nota de admisión = calificación de acceso + las 2 mejores aportaciones, con un máximo de 14.
+  Comprueba siempre la normativa vigente de tu comunidad autónoma y las ponderaciones y notas de corte oficiales de tu universidad.</p>
+  <p>Esta página no guarda ni envía los datos que escribes: todo se calcula en tu navegador.</p>
+</footer>
+
+<script>
+const PESO_BACH = 0.6, PESO_FASE = 0.4, MIN_FASE = 4, MIN_ACCESO = 5, MIN_MATERIA = 5, MAX_ADM = 14;
+const PONDERACIONES = [0, 0.1, 0.2];
+const EJEMPLO = [["Matemáticas II", "8,5", 0.2], ["Física", "7,25", 0.2], ["Química", "6", 0.1], ["Biología", "4,5", 0.2]];
+const $ = id => document.getElementById(id);
+const num = v => { const n = parseFloat(String(v).trim().replace(",", ".")); return Number.isFinite(n) ? n : null; };
+const r3 = x => Math.round(x * 1000 + 1e-9) / 1000;
+const f3 = n => n.toFixed(3).replace(".", ",");
+const f1 = n => String(n).replace(".", ",");
+
+$("vol").innerHTML = EJEMPLO.map((m, i) => `
+  <div class="grid4" style="margin:6px 0">
+    <input class="name" id="vn${i}" value="${m[0]}" aria-label="Materia ${i + 1}">
+    <input id="vg${i}" inputmode="decimal" value="${m[1]}" aria-label="Nota de la materia ${i + 1}">
+    <select id="vp${i}" aria-label="Ponderación de la materia ${i + 1}">
+      ${PONDERACIONES.map(p => `<option value="${p}" ${p === m[2] ? "selected" : ""}>${f1(p)}</option>`).join("")}
+    </select>
+  </div>`).join("");
+
+function row(label, value, cls = "") { return `<div class="res"><span>${label}</span><strong class="${cls}">${value}</strong></div>`; }
+
+function calcular() {
+  const out = $("out"), out2 = $("out2");
+  const nmb = num($("nmb").value), ex = [1, 2, 3, 4].map(i => num($("ex" + i).value));
+  const todos = [nmb, ...ex];
+  if (todos.some(x => x === null)) { out.innerHTML = `<div class="msg info">Rellena la nota media de Bachillerato y los 4 ejercicios para ver el resultado.</div>`; out2.innerHTML = ""; return; }
+  if (todos.some(x => x < 0 || x > 10)) { out.innerHTML = `<div class="msg bad">Las notas tienen que estar entre 0 y 10.</div>`; out2.innerHTML = ""; return; }
+
+  const cfa = r3(ex.reduce((a, b) => a + b, 0) / 4);
+  const faseOk = cfa >= MIN_FASE;
+  const cau = r3(PESO_BACH * nmb + PESO_FASE * cfa);
+  const accede = faseOk && cau >= MIN_ACCESO;
+
+  const aportes = EJEMPLO.map((_, i) => {
+    const n = num($("vg" + i).value), p = parseFloat($("vp" + i).value);
+    return (n !== null && n >= MIN_MATERIA && n <= 10) ? r3(n * p) : 0;
+  }).sort((a, b) => b - a);
+  const suma2 = r3(aportes[0] + aportes[1]);
+  const na = accede ? Math.min(MAX_ADM, r3(cau + suma2)) : null;
+
+  let html = row("Calificación de la fase de acceso", f3(cfa), faseOk ? "" : "bad");
+  html += row("Calificación de acceso", f3(cau), "big");
+  html += row("¿Puedes acceder a la universidad?", accede ? "Sí" : "No", accede ? "ok" : "bad");
+  html += row("Suma de las 2 mejores aportaciones", f3(suma2));
+  html += row("Nota de admisión (máx. 14)", na === null ? "No apto" : f3(na), "big");
+  const corte = num($("corte").value);
+  if (na !== null && corte !== null) {
+    const d = r3(na - corte);
+    html += d >= 0 ? `<div class="msg ok">Superas la nota de corte por ${f3(d)} puntos.</div>` : `<div class="msg bad">Te faltan ${f3(-d)} puntos para la nota de corte.</div>`;
+  } else if (!accede) {
+    html += `<div class="msg bad">Para acceder necesitas al menos un ${f1(MIN_FASE)} en la fase de acceso y un ${f1(MIN_ACCESO)} en la calificación de acceso.</div>`;
+  }
+  out.innerHTML = html;
+
+  const obj = num($("obj").value);
+  if (obj === null) { out2.innerHTML = ""; return; }
+  const nec = (obj - PESO_BACH * nmb) / PESO_FASE;
+  out2.innerHTML = nec > 10 ? `<div class="msg bad">Con tu media de Bachillerato no llegas a esa calificación, ni con un 10 en la fase de acceso.</div>`
+                            : `<div class="msg info">Necesitas una media de <b>${f3(Math.max(MIN_FASE, r3(nec)))}</b> en los 4 ejercicios de la fase de acceso.</div>`;
+}
+document.querySelectorAll("input,select").forEach(el => el.addEventListener("input", calcular));
+calcular();
+</script>
+</body>
+</html>

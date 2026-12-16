@@ -146,3 +146,15 @@ Todo ello compatible con estudiar si dedicas **5–8 horas a la semana**.
 - [Guía Young Founder: cobrar siendo menor de 18](https://bigideasdb.com/how-to-accept-payments-under-18) (fuente secundaria)
 - [Google AdSense: requisitos de edad](https://support.google.com/adsense/answer/9724?hl=en)
 - [YouTube: cómo ganar dinero](https://support.google.com/youtube/answer/72857)
+
+---
+
+## Estado del proyecto (actualizado)
+
+| Carpeta | Qué hay |
+|---|---|
+| `leads/` | Negocios de Fines (Almería) sin web propia detectada + descartados. Faltan por confirmar en Google Maps |
+| `productos/` | **Pack del estudiante** listo para vender: 3 plantillas Excel, PDF imprimible, imágenes y anuncios. Leed `productos/README.md` antes de publicar |
+| `web-calculadora/` | Prototipo de web con la calculadora de nota de acceso (idea B: web de herramientas con anuncios) |
+
+Todo lo que no se ha podido comprobar está listado, con su motivo, en `productos/README.md`.
