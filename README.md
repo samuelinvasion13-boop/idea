@@ -73,8 +73,8 @@ Cobrar dinero online suele exigir 18. **Con 17 casi siempre necesitas a tu madre
 
 ### A. Webs para negocios locales + mantenimiento (la que más dinero real da)
 Peluquerías, talleres, clínicas, restaurantes, academias... muchos tienen mala web o ninguna.
-- **Yo:** construyo la web (rápida, responsive, con formulario de contacto y mapa), la publico y preparo el texto.
-- **Tú:** enseñas el ejemplo a 20–30 negocios (en persona o por mensaje) y cierras el precio.
+- **Yo:** construyo la web (rápida, adaptada al móvil, con botones de llamar y WhatsApp y enlace a Google Maps), la publico y preparo el texto. Sin formulario ni mapa incrustado, para no tener que añadir política de privacidad ni cookies.
+- **Tú:** enseñas el ejemplo a 20–30 negocios **en persona** (los mensajes en frío por WhatsApp o email están prohibidos, ver `LEGAL.md` apartado 8) y cierras el precio.
 - **Modelo:** web 150–400 € una vez **+ 20–40 €/mes** de hosting/cambios/mantenimiento. Esa cuota es lo que se parece a "dinero que llega solo".
 - **Ojo:** es la idea con menos paciencia necesaria hasta el primer euro, pero requiere hablar con gente.
 
@@ -120,7 +120,7 @@ Todo ello compatible con estudiar si dedicas **5–8 horas a la semana**.
 |---|---|---|
 | 1 | Hablar con tu familia: cuenta de cobro a nombre del tutor, impuestos. Elegir un sector (p. ej. peluquerías de tu ciudad). | Tú |
 | 1 | Crear 2–3 webs de ejemplo para ese sector y un portfolio. | Yo |
-| 2 | Contactar con 20–30 negocios con un mensaje corto + enlace al ejemplo. Preparar mensajes y respuestas tipo. | Tú (yo redacto) |
+| 2 | Visitar 20–30 negocios **en persona** con el ejemplo en el móvil (guion en `webs-ejemplo/venta/`). Solo se escribe a quien lo pida. | Tú |
 | 2–3 | Crear el primer producto digital (p. ej. planificador de estudios) y su ficha de venta. | Yo |
 | 3 | Cerrar el primer cliente, entregar la web. | Los dos |
 | 4 | Ofrecer mantenimiento mensual a ese cliente; abrir tienda del producto digital; publicar contenido corto para llevar visitas. | Los dos |
@@ -157,5 +157,6 @@ Todo ello compatible con estudiar si dedicas **5–8 horas a la semana**.
 | `productos/` | **Pack del estudiante** listo para vender: 3 plantillas Excel, PDF imprimible, imágenes y anuncios. Leed `productos/README.md` antes de publicar |
 | `LEGAL.md` | Resumen legal y fiscal (España) con fuentes, dudas abiertas y preguntas para el gestor o el CADE |
 | `web-calculadora/` | Prototipo de web con la calculadora de nota de acceso (idea B: web de herramientas con anuncios) |
+| `webs-ejemplo/` | **3 webs de ejemplo** (barbería, panadería, bar) para enseñar a negocios, con capturas, guion de visita, plantilla de presupuesto y mensajes (borradores). Leed `webs-ejemplo/README.md` |
 
 Todo lo que no se ha podido comprobar está listado, con su motivo, en `productos/README.md`.

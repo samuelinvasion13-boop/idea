@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu Panadería: pan y bollería en Fines (Almería) | Web de ejemplo</title>
+<meta name="description" content="Web de ejemplo para una panadería de pueblo: qué sale del horno hoy, precios, encargos, horario y cómo llegar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2B5BA8">
+<style>
+@font-face{font-family:"Young Serif";src:url(../fonts/young-serif-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(../fonts/hanken-grotesk-wght.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --harina:#FFFDF9;
+  --azul:#2B5BA8;
+  --azul-claro:#DCE8F8;
+  --corteza:#8A4B14;
+  --dorado:#F2B84B;
+  --cacao:#2A1B12;
+  --gris:#6A5A4E;
+  --lado:clamp(1.25rem,5vw,4rem);
+  --serif:"Young Serif",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--cacao);background:var(--harina);padding-bottom:4.5rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.cuadros{--c:rgba(43,91,168,.34);background:
+  repeating-linear-gradient(0deg,var(--c) 0 22px,transparent 22px 44px),
+  repeating-linear-gradient(90deg,var(--c) 0 22px,transparent 22px 44px),#fff}
+
+/* Aviso de web de ejemplo */
+.demo{background:var(--cacao);color:#f1e6dc;font-size:.8125rem;padding:.55rem var(--lado)}
+
+/* Cabecera */
+.cab{padding:1.25rem var(--lado) 0;max-width:80rem;margin-inline:auto;font-family:var(--serif);font-size:1.5rem}
+.hero{max-width:80rem;margin-inline:auto;padding:clamp(1.75rem,5vw,3.5rem) var(--lado) clamp(2.5rem,6vw,5rem);display:grid;gap:2.5rem}
+@media (min-width:960px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:4rem;align-items:center}}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,8vw,5.4rem);line-height:1.04;letter-spacing:-.012em;max-width:12ch}
+.hero__txt p{max-width:30rem;margin:1.5rem 0}
+.acciones{display:flex;flex-wrap:wrap;gap:.75rem}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35em;min-height:3rem;padding:.65rem 1.5rem;border-radius:999px;border:2px solid var(--cacao);background:var(--cacao);color:#fff;font-weight:700;font-size:1.0625rem;text-decoration:none}
+.btn--borde{background:transparent;color:var(--cacao)}
+.btn--claro{background:#fff;border-color:#fff;color:var(--azul)}
+.btn--dorado{background:var(--dorado);border-color:var(--dorado);color:var(--cacao)}
+.btn:hover{filter:brightness(.94)}
+
+/* Estado abierto / cerrado */
+.estado{display:inline-flex;align-items:flex-start;gap:.6rem;font-weight:700;margin-top:1.5rem}
+.estado .punto{width:.7rem;height:.7rem;margin-top:.55rem;border-radius:50%;background:#aaa;flex:none}
+.estado.abierto .punto{background:#2E9E5B;box-shadow:0 0 0 4px rgba(46,158,91,.22)}
+.estado.cerrado .punto{background:#C2452D}
+
+/* Hoy sale del horno */
+.mantel{padding:clamp(1rem,3vw,1.75rem);border-radius:4px}
+.horno{position:relative;background:#fff;padding:1.4rem 1.25rem 1.25rem;box-shadow:0 2px 0 rgba(42,27,18,.12)}
+.horno::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 0h16L8 12z' fill='%23fff'/%3E%3C/svg%3E") repeat-x}
+.horno h2{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.15;margin-bottom:.9rem}
+.horno ol{list-style:none}
+.horno li{display:grid;grid-template-columns:4rem 1fr;gap:.25rem .9rem;padding:.85rem 0;border-top:2px dotted #d8c9bb;align-items:baseline}
+.hora{font-weight:800;font-size:1.3rem;line-height:1.2;color:var(--corteza);font-variant-numeric:tabular-nums}
+.horno b{display:block;font-weight:700;line-height:1.25}
+.horno small{display:block;color:var(--gris);font-size:.9rem;line-height:1.35}
+.tag{grid-column:2;justify-self:start;margin-top:.35rem;font-size:.8125rem;font-weight:700;padding:.15rem .65rem;border-radius:999px;background:var(--azul-claro);color:#1c3c70}
+.horno li.nuevo .tag{background:var(--dorado);color:var(--cacao)}
+.horno li.pronto .tag{background:transparent;border:1.5px solid #bda893;color:var(--gris);padding:.05rem .6rem}
+.horno li.nuevo{background:linear-gradient(90deg,rgba(242,184,75,.22),transparent);margin-inline:-1.25rem;padding-inline:1.25rem}
+
+/* Secciones */
+.wrap{max-width:80rem;margin-inline:auto;padding:clamp(3rem,8vw,6rem) var(--lado)}
+h2.t{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,6vw,3.5rem);line-height:1.08;letter-spacing:-.01em;margin-bottom:2rem}
+h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin-bottom:.6rem;color:var(--corteza)}
+
+/* Precios con puntos */
+.precios{border-top:6px solid var(--azul)}
+.precios__cols{display:grid;gap:2.5rem 4rem}
+@media (min-width:860px){.precios__cols{grid-template-columns:1fr 1fr}}
+.pl{list-style:none}
+.pl li{display:flex;align-items:baseline;gap:.5rem;padding:.4rem 0}
+.pl li::after{content:"";order:1;flex:1;border-bottom:2px dotted #c9b8a8;transform:translateY(-.3em);min-width:1rem}
+.pl .n{order:0}
+.pl .p{order:2;font-weight:800;color:var(--corteza);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pl small{color:var(--gris);font-size:.9rem}
+.nota{margin-top:1.25rem;font-size:.9rem;color:var(--gris)}
+
+/* Encargos */
+.encargos{background-color:var(--azul);color:#fff;position:relative}
+.encargos .wrap{display:grid;gap:2rem}
+@media (min-width:860px){.encargos .wrap{grid-template-columns:1.2fr 1fr;align-items:center;gap:4rem}}
+.encargos p{max-width:32rem;color:#e6eefb}
+.encargos ul{list-style:none;border-top:2px solid rgba(255,255,255,.35)}
+.encargos li{padding:.8rem 0;border-bottom:2px solid rgba(255,255,255,.35);font-family:var(--serif);font-size:1.35rem;line-height:1.25}
+.encargos .acciones{margin-top:1.5rem}
+.encargos :focus-visible{outline-color:#fff}
+
+/* Horario y dónde */
+.horario .wrap{display:grid;gap:3rem}
+@media (min-width:860px){.horario .wrap{grid-template-columns:1fr 1fr;gap:5rem}}
+.horas{width:100%;border-collapse:collapse;max-width:30rem}
+.horas th,.horas td{padding:.65rem .75rem;text-align:left;border-top:2px dotted #d8c9bb;font-weight:500}
+.horas tr:last-child th,.horas tr:last-child td{border-bottom:2px dotted #d8c9bb}
+.horas td{text-align:right;font-variant-numeric:tabular-nums}
+.horas .t{display:inline-block;white-space:nowrap}
+.horas .t+.t{margin-left:1rem}
+.horas tr.hoy{background:var(--azul-claro)}
+.horas tr.hoy th,.horas tr.hoy td{font-weight:800;color:#1c3c70}
+address{font-style:normal;font-weight:800;font-size:1.5rem;line-height:1.3;margin-bottom:1rem}
+.horario p{max-width:26rem;margin-bottom:1.5rem}
+
+/* Pie */
+footer{background:var(--cacao);color:#e8dccf;font-size:.875rem}
+footer .franja{height:22px}
+footer .wrap{padding-block:2rem}
+footer p+p{margin-top:.5rem;color:#bba999}
+
+/* Barra de contacto en el móvil */
+.barra{position:fixed;inset:auto 0 0 0;display:grid;grid-template-columns:1fr 1fr;background:var(--cacao);z-index:5}
+.barra a{display:flex;align-items:center;justify-content:center;min-height:3.5rem;font-weight:700;text-decoration:none;color:#fff}
+.barra a+a{background:var(--dorado);color:var(--cacao)}
+.barra :focus-visible{outline-color:#fff;outline-offset:-4px}
+@media (min-width:860px){.barra{display:none}body{padding-bottom:0}}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="demo">Web de ejemplo: así podría verse la página de tu negocio. Los nombres, precios y horarios son inventados.</div>
+
+<div class="cab">Tu Panadería</div>
+
+<header class="hero">
+  <div class="hero__txt">
+    <h1>El horno se enciende a las cuatro de la mañana.</h1>
+    <p>Pan, bollería y tartas por encargo. Mira qué sale del horno hoy y pasa a recogerlo caliente.</p>
+    <div class="acciones">
+      <a class="btn" href="#encargos">Hacer un encargo</a>
+      <a class="btn btn--borde" href="#precios">Ver precios</a>
+    </div>
+    <p class="estado" data-estado><span class="punto" aria-hidden="true"></span><span class="txt">Horario más abajo</span></p>
+  </div>
+
+  <div class="mantel cuadros">
+    <section class="horno" aria-labelledby="horno-t">
+      <h2 id="horno-t">Hoy sale del horno</h2>
+      <ol id="horno-lista">
+        <li data-h="7:00"><span class="hora">7:00</span><div><b>Barras y pan de cuarto</b><small>Para el desayuno y el bocadillo</small></div><span class="tag"></span></li>
+        <li data-h="8:00"><span class="hora">8:00</span><div><b>Hogazas e integral</b><small>Masa de un día para otro</small></div><span class="tag"></span></li>
+        <li data-h="9:30"><span class="hora">9:30</span><div><b>Bollería y magdalenas</b><small>Croissants, palmeras y napolitanas</small></div><span class="tag"></span></li>
+        <li data-h="12:00"><span class="hora">12:00</span><div><b>Empanadas y salados</b><small>Para la comida</small></div><span class="tag"></span></li>
+        <li data-h="17:30"><span class="hora">17:30</span><div><b>Pan de la tarde</b><small>Barras para la cena</small></div><span class="tag"></span></li>
+      </ol>
+    </section>
+  </div>
+</header>
+
+<main>
+<section class="precios" id="precios">
+  <div class="wrap">
+    <h2 class="t">Lo de todos los días</h2>
+    <div class="precios__cols">
+      <div>
+        <h3>Panes</h3>
+        <ul class="pl">
+          <li><span class="n">Barra</span><span class="p">0,65 €</span></li>
+          <li><span class="n">Barra de cuarto</span><span class="p">0,90 €</span></li>
+          <li><span class="n">Hogaza <small>800 g</small></span><span class="p">2,20 €</span></li>
+          <li><span class="n">Integral con semillas <small>500 g</small></span><span class="p">2,50 €</span></li>
+          <li><span class="n">Molletes <small>4 unidades</small></span><span class="p">1,20 €</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Bollería y dulces</h3>
+        <ul class="pl">
+          <li><span class="n">Croissant</span><span class="p">1,20 €</span></li>
+          <li><span class="n">Napolitana de chocolate</span><span class="p">1,40 €</span></li>
+          <li><span class="n">Palmera</span><span class="p">1,30 €</span></li>
+          <li><span class="n">Magdalena grande</span><span class="p">0,90 €</span></li>
+          <li><span class="n">Empanadilla</span><span class="p">1,50 €</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="nota">Precios de ejemplo. En tu web irían los tuyos.</p>
+  </div>
+</section>
+
+<section class="encargos cuadros" id="encargos" style="--c:rgba(255,255,255,.07)">
+  <div class="wrap">
+    <div>
+      <h2 class="t">Encarga y recoge sin esperar</h2>
+      <p>Escríbenos con dos días de antelación, dinos qué día y a qué hora pasas, y lo tendrás preparado en el mostrador.</p>
+      <div class="acciones">
+        <!-- En la web real: https://wa.me/34XXXXXXXXX -->
+        <a class="btn btn--dorado" href="#encargos">Encargar por WhatsApp</a>
+        <a class="btn btn--claro" href="#encargos">Llamar al <span>6XX XX XX XX</span></a>
+      </div>
+    </div>
+    <ul>
+      <li>Tartas de cumpleaños</li>
+      <li>Roscones y dulces de temporada</li>
+      <li>Pan para comuniones y celebraciones</li>
+      <li>Bandejas de empanadillas y salados</li>
+    </ul>
+  </div>
+</section>
+
+<section class="horario" id="horario">
+  <div class="wrap">
+    <div>
+      <h2 class="t">Horario</h2>
+      <table class="horas">
+        <tr data-dow="1"><th scope="row">Lunes</th><td><span class="t">7:00 a 14:00</span><span class="t">17:00 a 20:00</span></td></tr>
+        <tr data-dow="2"><th scope="row">Martes</th><td><span class="t">7:00 a 14:00</span><span class="t">17:00 a 20:00</span></td></tr>
+        <tr data-dow="3"><th scope="row">Miércoles</th><td><span class="t">7:00 a 14:00</span><span class="t">17:00 a 20:00</span></td></tr>
+        <tr data-dow="4"><th scope="row">Jueves</th><td><span class="t">7:00 a 14:00</span><span class="t">17:00 a 20:00</span></td></tr>
+        <tr data-dow="5"><th scope="row">Viernes</th><td><span class="t">7:00 a 14:00</span><span class="t">17:00 a 20:00</span></td></tr>
+        <tr data-dow="6"><th scope="row">Sábado</th><td><span class="t">7:00 a 14:00</span><span class="t">17:00 a 20:00</span></td></tr>
+        <tr data-dow="0"><th scope="row">Domingo</th><td><span class="t">7:30 a 14:00</span></td></tr>
+      </table>
+      <p class="estado" data-estado><span class="punto" aria-hidden="true"></span><span class="txt">Horario más abajo</span></p>
+    </div>
+    <div id="donde">
+      <h2 class="t">Dónde estamos</h2>
+      <address>Calle Ejemplo, 1<br>Fines (Almería)</address>
+      <p>Aquí irían las indicaciones que de verdad ayudan: junto a qué plaza, dónde dejar el coche un momento.</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Fines%2C+Almer%C3%ADa" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="franja cuadros" aria-hidden="true" style="--c:rgba(43,91,168,.6)"></div>
+  <div class="wrap">
+    <p>Tu Panadería. Calle Ejemplo, 1, Fines (Almería).</p>
+    <p>Esta es una web de ejemplo. No corresponde a ningún negocio real. Antes de publicar una web de verdad se añaden los datos del titular y el aviso legal.</p>
+  </div>
+</footer>
+
+<nav class="barra" aria-label="Contacto rápido">
+  <a href="#encargos">Llamar</a>
+  <a href="#encargos">Encargar</a>
+</nav>
+
+<script>
+var HORARIO={0:[[450,840]],1:[[420,840],[1020,1200]],2:[[420,840],[1020,1200]],3:[[420,840],[1020,1200]],4:[[420,840],[1020,1200]],5:[[420,840],[1020,1200]],6:[[420,840],[1020,1200]]};
+/* Horario: marca el día de hoy y dice si está abierto, con la hora de Madrid.
+   Para probarlo: añade ?ahora=2026-12-19T10:30 a la dirección. */
+(function () {
+  var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  function hm(m) { m = m % 1440; var h = Math.floor(m / 60), mm = m % 60; return h + ':' + (mm < 10 ? '0' : '') + mm; }
+  function ahora() {
+    var q = new URLSearchParams(location.search).get('ahora'), m;
+    if (q && (m = q.match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)$/))) {
+      return { dow: new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay(), min: +m[4] * 60 + +m[5] };
+    }
+    var o = {};
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date()).forEach(function (x) { o[x.type] = x.value; });
+    return { dow: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(o.weekday), min: +o.hour * 60 + +o.minute };
+  }
+  window.ahoraMadrid = ahora;
+  /* H: { 0..6 (0 = domingo): [[abre, cierra], ...] } en minutos; cierra > 1440 = pasada la medianoche */
+  window.estadoHorario = function (H) {
+    var n = ahora(), abierto = false, hasta = 0, i, t;
+    var hoy = H[n.dow] || [];
+    for (i = 0; i < hoy.length; i++) { if (n.min >= hoy[i][0] && n.min < hoy[i][1]) { abierto = true; hasta = hoy[i][1]; } }
+    var ayer = H[(n.dow + 6) % 7] || [];
+    for (i = 0; i < ayer.length; i++) { if (ayer[i][1] > 1440 && n.min + 1440 < ayer[i][1]) { abierto = true; hasta = ayer[i][1] - 1440; } }
+    if (abierto) {
+      t = 'Abierto hasta ' + (hasta % 1440 === 0 ? 'medianoche' : 'las ' + hm(hasta));
+    } else {
+      t = 'Cerrado por hoy';
+      for (var d = 0; d < 8; d++) {
+        var tramos = H[(n.dow + d) % 7] || [], sig = null;
+        for (i = 0; i < tramos.length; i++) { if (d > 0 || tramos[i][0] > n.min) { sig = tramos[i][0]; break; } }
+        if (sig !== null) {
+          t = 'Cerrado. Abrimos ' + (d === 0 ? 'hoy' : d === 1 ? 'mañana' : 'el ' + DIAS[(n.dow + d) % 7]) + ' a las ' + hm(sig);
+          break;
+        }
+      }
+    }
+    document.querySelectorAll('[data-estado]').forEach(function (el) {
+      el.classList.toggle('abierto', abierto);
+      el.classList.toggle('cerrado', !abierto);
+      var s = el.querySelector('.txt'); if (s) s.textContent = t;
+    });
+    document.querySelectorAll('tr[data-dow]').forEach(function (tr) { tr.classList.toggle('hoy', +tr.getAttribute('data-dow') === n.dow); });
+    return { abierto: abierto, texto: t, dow: n.dow, min: n.min };
+  };
+})();
+
+estadoHorario(HORARIO);
+
+/* Panel "Hoy sale del horno": cambia según la hora */
+(function(){
+  var n=ahoraMadrid(), lis=[].slice.call(document.querySelectorAll('#horno-lista li'));
+  function hm(s){var p=s.split(':');return +p[0]*60+ +p[1];}
+  var ultimo=Math.max.apply(null,lis.map(function(li){return hm(li.getAttribute('data-h'));}));
+  var manana=n.min>=ultimo+180;
+  if(manana){document.getElementById('horno-t').textContent='Mañana sale del horno';}
+  lis.forEach(function(li){
+    var h=li.getAttribute('data-h'), t=hm(h), tag=li.querySelector('.tag'), c;
+    if(manana){c='pronto';tag.textContent='Mañana a las '+h;}
+    else if(n.min<t){c='pronto';tag.textContent='Sale a las '+h;}
+    else if(n.min-t<90){c='nuevo';tag.textContent='Recién salido';}
+    else{c='ya';tag.textContent='Ya en el mostrador';}
+    li.classList.add(c);
+  });
+})();
+</script>
+</body>
+</html>

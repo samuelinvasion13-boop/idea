@@ -46,6 +46,21 @@
 - **Andalucía Emprende (CADE):** asesoramiento gratuito a emprendedores, con centros en Almería y otros municipios ([CADE Almería](https://www.andaluciaemprende.es/CADE/cade-almeria/), [CADE UAL](https://www.andaluciaemprende.es/CADE/cade-universidad-de-almeria-ual/)). Buscad el más cercano a Fines en [andaluciaemprende.es](https://www.andaluciaemprende.es).
 - Una consulta de una hora con un gestor, con tus padres presentes.
 
+## 8. Cómo contactar con los negocios (cuidado: nada de mensajes en frío)
+El artículo 21 de la Ley de Servicios de la Sociedad de la Información (LSSI) prohíbe enviar publicidad o promociones por correo electrónico u otro medio electrónico equivalente (WhatsApp incluido) si el destinatario no las ha solicitado o autorizado antes. La excepción es tener ya una relación contractual previa y ofrecer algo similar. La AEPD (la agencia de protección de datos) ha tratado los mensajes comerciales por WhatsApp sin consentimiento como infracción de ese artículo, y la sanción es más grave si el envío es masivo.
+
+Lo que he podido comprobar y lo que no:
+- **Comprobado en los resultados de búsqueda:** la regla general, la excepción de la relación contractual previa y que la AEPD lo aplica a WhatsApp. No he leído completos los documentos de la AEPD.
+- **Sin comprobar:** si la norma se aplica igual cuando el destinatario es un negocio y no un particular (los resultados no lo distinguen), y si el texto ha cambiado recientemente. Hasta que lo diga el gestor, **hay que tratarlo como si se aplicara**.
+
+Consecuencias para el plan:
+- La primera toma de contacto es **en persona** (visitar el negocio y enseñar el ejemplo en el móvil). No se envían emails ni WhatsApps a negocios que no te lo han pedido, ni se compran listas de teléfonos.
+- Solo se escribe por WhatsApp o email a quien **te lo pida** («mándame la info») o a quien ya sea cliente. Los textos de `webs-ejemplo/venta/mensajes-borrador.md` están pensados solo para esos casos.
+- Si apuntas el teléfono o el nombre de alguien, es solo para lo que esa persona ha aceptado, y la guardas con cuidado (protección de datos).
+- **Web de un cliente:** una web de un negocio con actividad económica debe identificar al titular (nombre o razón social, domicilio, correo y NIF/CIF). Es la obligación de información de la misma LSSI (artículo 10); no la he verificado en esta sesión, así que que la confirme el gestor. Las webs de ejemplo llevan una línea en el pie que dice que esos datos se añaden antes de publicar.
+
+Fuentes: [LSSI, artículo 21 (texto y comentario)](https://www.conceptosjuridicos.com/articulos/ley-servicios-sociedad-informacion-articulo-21/), [WhatsApp en el ámbito empresarial (LegalToday)](https://www.legaltoday.com/practica-juridica/derecho-social-laboral/prevencion-riesgos-laborales/el-uso-del-whatsapp-en-el-ambito-empresarial-2022-03-02/), resoluciones de la AEPD encontradas en la búsqueda, por ejemplo [a-00093-2017](https://www.aepd.es/documento/a-00093-2017.pdf) y [a-00011-2019](https://www.aepd.es/documento/a-00011-2019.pdf).
+
 ## Preguntas para llevar a la cita
 1. Con 17 años y autorización de mis padres, ¿puedo darme de alta como autónomo? ¿Qué documentos hacen falta? ¿Y si no me doy de alta?
 2. Si la cuenta de Etsy está a nombre de mi madre/padre, ¿quién es el titular de la actividad y quién tributa?
@@ -54,3 +69,4 @@
 5. ¿Cómo afecta mi ingreso a la declaración de la renta de mis padres?
 6. ¿Cómo debo tratar las devoluciones y el desistimiento en descargas digitales?
 7. ¿Hay que declarar en Etsy el uso de IA y tengo derechos de autor sobre las plantillas?
+8. Para ofrecer webs a negocios: ¿puedo visitarlos en persona y enseñarles un ejemplo? ¿Puedo escribirles por WhatsApp o email si no me lo han pedido? ¿Qué datos del titular tiene que llevar la web de un cliente, y quién firma el contrato si soy menor?

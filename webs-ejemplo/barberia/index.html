@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu Barbería: corte y barba en Fines (Almería) | Web de ejemplo</title>
+<meta name="description" content="Web de ejemplo para una barbería de pueblo: precios, horario con aviso de abierto o cerrado, cómo llegar y reserva por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#18337F">
+<style>
+@font-face{font-family:"Archivo";src:url(../fonts/archivo-wdth.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+
+:root{
+  --azul:#18337F;
+  --rojo:#CF2A2F;
+  --hueso:#F6F6F2;
+  --tinta:#0E1322;
+  --acero:#566079;
+  --poste:clamp(52px,13vw,116px);
+  --lado:clamp(1.25rem,5vw,4rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.55;color:var(--tinta);background:var(--hueso);padding-bottom:4.5rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.hero :focus-visible,.oscuro :focus-visible,.barra :focus-visible{outline-color:#fff}
+
+/* Aviso de web de ejemplo */
+.demo{background:var(--tinta);color:#dfe3ee;font-size:.8125rem;padding:.55rem var(--lado)}
+
+/* Cabecera */
+.hero{position:relative;background:var(--azul);color:#fff;overflow:hidden}
+.hero__in{padding:1.25rem calc(var(--poste) + 1.1rem) clamp(2.5rem,7vw,5rem) var(--lado)}
+.marca{font-stretch:62%;font-weight:900;font-size:1.65rem;letter-spacing:.03em;text-transform:uppercase}
+h1{font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(3.5rem,17.5vw,9.5rem);line-height:.93;word-spacing:.14em;margin:clamp(1.75rem,7vw,4.5rem) 0 1.5rem}
+h1 span{display:block}
+.hero__lado p{max-width:26rem;margin-bottom:1.25rem;color:#e7ebf7}
+.hero__acciones{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem}
+@media (min-width:900px){
+  h1{font-size:min(11.5vw,9rem);margin-bottom:2rem}
+  h1 span span{display:inline}
+  .hero__lado{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2.5rem}
+  .hero__lado p{margin:0}
+  .hero__acciones{margin:0}
+}
+
+/* Poste de barbero: el único movimiento de la página */
+.poste{position:absolute;inset:0 0 0 auto;width:var(--poste);
+  background:repeating-linear-gradient(135deg,var(--rojo) 0 22px,#fff 22px 44px,#2A55C7 44px 66px,#fff 66px 88px);
+  background-size:124.45px 124.45px;
+  animation:sube 5s linear infinite}
+.poste::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(14,19,34,.45),rgba(255,255,255,.28) 28%,rgba(255,255,255,0) 52%,rgba(14,19,34,.38))}
+@keyframes sube{to{background-position:0 -124.45px}}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35em;word-spacing:.08em;min-height:3rem;padding:.65rem 1.4rem;border-radius:2px;border:2px solid #fff;background:#fff;color:var(--azul);font-weight:800;font-stretch:88%;font-size:1.0625rem;text-decoration:none}
+.btn--borde{background:transparent;color:#fff}
+.btn--rojo{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.btn--tinta{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.btn:hover{filter:brightness(.93)}
+
+/* Estado abierto / cerrado */
+.estado{display:inline-flex;align-items:flex-start;gap:.6rem;font-weight:700}
+.estado .punto{width:.7rem;height:.7rem;margin-top:.5rem;border-radius:50%;background:#9aa3b8;flex:none}
+.estado.abierto .punto{background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.28)}
+.estado.cerrado .punto{background:#FF7A7F}
+
+/* Suelo de baldosas */
+.suelo{height:48px;background:conic-gradient(var(--tinta) 25%,#fff 0 50%,var(--tinta) 0 75%,#fff 0) 0 0/48px 48px}
+
+/* Secciones */
+.wrap{padding:clamp(3rem,8vw,6rem) var(--lado);max-width:78rem;margin-inline:auto}
+h2{word-spacing:.14em;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(2.75rem,9vw,5rem);line-height:.9;margin-bottom:2rem}
+h3{word-spacing:.06em;font-size:1.1875rem;font-weight:800;font-stretch:90%;line-height:1.25}
+
+/* Precios */
+.precios__grid{display:grid;gap:2.5rem}
+@media (min-width:900px){.precios__grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4rem;align-items:start}}
+.lista{list-style:none}
+.lista li{display:grid;grid-template-columns:5.25rem 1fr;gap:1rem;align-items:baseline;padding:1.05rem 0;border-top:3px solid var(--tinta)}
+.lista li:last-child{border-bottom:3px solid var(--tinta)}
+.pr{font-stretch:62%;font-weight:900;font-size:3rem;line-height:.95;color:var(--azul)}
+.lista p{color:var(--acero)}
+.nota{margin-top:1rem;font-size:.9rem;color:var(--acero)}
+
+/* Tarjeta de cliente */
+.tarjeta{position:sticky;top:2rem;background:#fff;border:3px solid var(--tinta);padding:0 0 1.5rem;transform:rotate(-1.2deg);box-shadow:8px 8px 0 var(--tinta)}
+.tarjeta__cinta{height:22px;background:repeating-linear-gradient(135deg,var(--rojo) 0 14px,#fff 14px 28px,#2A55C7 28px 42px,#fff 42px 56px)}
+.tarjeta__cuerpo{padding:1.25rem 1.5rem 0}
+.tarjeta h3{font-size:1.5rem;margin-bottom:.4rem}
+.sellos{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1.25rem;max-width:15rem}
+.sellos i{aspect-ratio:1;border:3px solid var(--tinta);border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-stretch:62%;font-size:1.3rem}
+.sellos i.ok{background:var(--tinta);color:#fff}
+.sellos i.gratis{border-style:dashed;border-color:var(--rojo);color:var(--rojo);font-size:.95rem;font-stretch:80%}
+
+/* Horario y dónde */
+.oscuro{background:var(--tinta);color:#fff}
+.oscuro .wrap{display:grid;gap:3rem}
+@media (min-width:900px){.oscuro .wrap{grid-template-columns:1fr 1fr;gap:5rem}}
+.horas{width:100%;border-collapse:collapse;margin-bottom:1.5rem;max-width:30rem}
+.horas th,.horas td{padding:.7rem .75rem;text-align:left;border-top:1px solid #2c3550;font-weight:500}
+.horas tr:last-child th,.horas tr:last-child td{border-bottom:1px solid #2c3550}
+.horas td{text-align:right;font-variant-numeric:tabular-nums;color:#c9d0e3}
+.horas .t{display:inline-block;white-space:nowrap}
+.horas .t+.t{margin-left:1rem}
+.horas tr.hoy{background:var(--azul)}
+.horas tr.hoy th,.horas tr.hoy td{color:#fff;font-weight:800;border-color:var(--azul)}
+.oscuro address{font-style:normal;font-size:1.5rem;font-weight:700;font-stretch:90%;line-height:1.3;margin-bottom:1.25rem}
+.oscuro p{color:#c9d0e3;max-width:26rem;margin-bottom:1.5rem}
+.mapa{margin-top:2rem;height:11rem;max-width:26rem;border:2px solid #2c3550;background:
+  linear-gradient(#2c3550 2px,transparent 2px) 0 0/100% 2.75rem,
+  linear-gradient(90deg,#2c3550 2px,transparent 2px) 0 0/3.25rem 100%;position:relative}
+.mapa::after{content:"";position:absolute;left:58%;top:42%;width:1.1rem;height:1.1rem;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--rojo);box-shadow:0 0 0 4px var(--tinta)}
+
+/* Reserva */
+.reserva{background:#fff}
+.reserva p{max-width:34rem;margin-bottom:1.75rem}
+.reserva__botones{display:flex;flex-wrap:wrap;gap:.75rem}
+.tel{font-variant-numeric:tabular-nums}
+
+/* Pie */
+footer{background:var(--tinta);color:#c9d0e3;font-size:.875rem}
+footer .wrap{padding-block:2rem}
+footer p+p{margin-top:.5rem;color:#99a3bd}
+
+/* Barra de contacto en el móvil */
+.barra{position:fixed;inset:auto 0 0 0;display:grid;grid-template-columns:1fr 1fr;background:var(--tinta);border-top:3px solid var(--rojo);z-index:5}
+.barra a{word-spacing:.08em;display:flex;align-items:center;justify-content:center;min-height:3.5rem;font-weight:800;font-stretch:88%;text-decoration:none;color:#fff}
+.barra a+a{background:var(--rojo)}
+@media (min-width:900px){.barra{display:none}body{padding-bottom:0}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .poste{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Web de ejemplo: así podría verse la página de tu negocio. Los nombres, precios y horarios son inventados.</div>
+
+<header class="hero">
+  <div class="hero__in">
+    <p class="marca">Tu Barbería</p>
+    <h1><span><span>Corte,</span> <span>barba y</span></span><span><span>toalla</span> <span>caliente.</span></span></h1>
+    <div class="hero__lado">
+      <p>Reserva tu hueco por WhatsApp y llega a tu hora. Sin esperas en la puerta.</p>
+      <div class="hero__acciones">
+        <a class="btn" href="#reserva">Reservar cita</a>
+        <a class="btn btn--borde" href="#precios">Ver precios</a>
+      </div>
+      <p class="estado" data-estado><span class="punto" aria-hidden="true"></span><span class="txt">Horario más abajo</span></p>
+    </div>
+  </div>
+  <div class="poste" aria-hidden="true"></div>
+</header>
+<div class="suelo" aria-hidden="true"></div>
+
+<main>
+<section id="precios">
+  <div class="wrap">
+    <h2>Precios</h2>
+    <div class="precios__grid">
+      <div>
+        <ul class="lista">
+          <li><span class="pr">12 €</span><div><h3>Corte clásico</h3><p>Tijera o máquina, con lavado. 30 minutos.</p></div></li>
+          <li><span class="pr">14 €</span><div><h3>Degradado</h3><p>Desde cero, con acabado a navaja. 40 minutos.</p></div></li>
+          <li><span class="pr">8 €</span><div><h3>Arreglo de barba</h3><p>Perfilado y toalla caliente. 20 minutos.</p></div></li>
+          <li><span class="pr">18 €</span><div><h3>Corte y barba</h3><p>El combo completo. 50 minutos.</p></div></li>
+          <li><span class="pr">12 €</span><div><h3>Afeitado a navaja</h3><p>Toalla caliente, espuma y navaja. 30 minutos.</p></div></li>
+          <li><span class="pr">9 €</span><div><h3>Corte infantil</h3><p>Hasta 12 años.</p></div></li>
+        </ul>
+        <p class="nota">Precios de ejemplo. En tu web irían los tuyos.</p>
+      </div>
+      <aside class="tarjeta">
+        <div class="tarjeta__cinta" aria-hidden="true"></div>
+        <div class="tarjeta__cuerpo">
+          <h3>Tarjeta de cliente</h3>
+          <p>Un sello en cada visita. A la sexta, el corte es gratis.</p>
+          <div class="sellos" aria-label="Ejemplo: tres sellos de seis">
+            <i class="ok">1</i><i class="ok">2</i><i class="ok">3</i><i>4</i><i>5</i><i class="gratis">gratis</i>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="oscuro" id="horario">
+  <div class="wrap">
+    <div>
+      <h2>Horario</h2>
+      <table class="horas">
+        <tr data-dow="1"><th scope="row">Lunes</th><td>Cerrado</td></tr>
+        <tr data-dow="2"><th scope="row">Martes</th><td><span class="t">10:00 a 14:00</span><span class="t">16:30 a 20:30</span></td></tr>
+        <tr data-dow="3"><th scope="row">Miércoles</th><td><span class="t">10:00 a 14:00</span><span class="t">16:30 a 20:30</span></td></tr>
+        <tr data-dow="4"><th scope="row">Jueves</th><td><span class="t">10:00 a 14:00</span><span class="t">16:30 a 20:30</span></td></tr>
+        <tr data-dow="5"><th scope="row">Viernes</th><td><span class="t">10:00 a 14:00</span><span class="t">16:30 a 20:30</span></td></tr>
+        <tr data-dow="6"><th scope="row">Sábado</th><td>9:30 a 14:30</td></tr>
+        <tr data-dow="0"><th scope="row">Domingo</th><td>Cerrado</td></tr>
+      </table>
+      <p class="estado" data-estado><span class="punto" aria-hidden="true"></span><span class="txt">Horario más abajo</span></p>
+    </div>
+    <div id="donde">
+      <h2>Dónde estamos</h2>
+      <address>Calle Ejemplo, 1<br>Fines (Almería)</address>
+      <p>Aquí irían las indicaciones que de verdad ayudan: junto a qué plaza, dónde aparcar.</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Fines%2C+Almer%C3%ADa" target="_blank" rel="noopener">Cómo llegar</a>
+      <div class="mapa" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section class="reserva" id="reserva">
+  <div class="wrap">
+    <h2>Reserva tu cita</h2>
+    <p>Escríbenos por WhatsApp con el día y la hora que te vienen bien. Te confirmamos en el momento.</p>
+    <div class="reserva__botones">
+      <!-- En la web real: https://wa.me/34XXXXXXXXX y tel:+34XXXXXXXXX -->
+      <a class="btn btn--rojo" href="#reserva">Escribir por WhatsApp</a>
+      <a class="btn btn--tinta" href="#reserva">Llamar al <span class="tel">6XX XX XX XX</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="suelo" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <p>Tu Barbería. Calle Ejemplo, 1, Fines (Almería).</p>
+    <p>Esta es una web de ejemplo. No corresponde a ningún negocio real. Antes de publicar una web de verdad se añaden los datos del titular y el aviso legal.</p>
+  </div>
+</footer>
+
+<nav class="barra" aria-label="Contacto rápido">
+  <a href="#reserva">Llamar</a>
+  <a href="#reserva">WhatsApp</a>
+</nav>
+
+<script>
+var HORARIO={0:[],1:[],2:[[600,840],[990,1230]],3:[[600,840],[990,1230]],4:[[600,840],[990,1230]],5:[[600,840],[990,1230]],6:[[570,870]]};
+/* Horario: marca el día de hoy y dice si está abierto, con la hora de Madrid.
+   Para probarlo: añade ?ahora=2026-12-19T10:30 a la dirección. */
+(function () {
+  var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  function hm(m) { m = m % 1440; var h = Math.floor(m / 60), mm = m % 60; return h + ':' + (mm < 10 ? '0' : '') + mm; }
+  function ahora() {
+    var q = new URLSearchParams(location.search).get('ahora'), m;
+    if (q && (m = q.match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)$/))) {
+      return { dow: new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay(), min: +m[4] * 60 + +m[5] };
+    }
+    var o = {};
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date()).forEach(function (x) { o[x.type] = x.value; });
+    return { dow: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(o.weekday), min: +o.hour * 60 + +o.minute };
+  }
+  window.ahoraMadrid = ahora;
+  /* H: { 0..6 (0 = domingo): [[abre, cierra], ...] } en minutos; cierra > 1440 = pasada la medianoche */
+  window.estadoHorario = function (H) {
+    var n = ahora(), abierto = false, hasta = 0, i, t;
+    var hoy = H[n.dow] || [];
+    for (i = 0; i < hoy.length; i++) { if (n.min >= hoy[i][0] && n.min < hoy[i][1]) { abierto = true; hasta = hoy[i][1]; } }
+    var ayer = H[(n.dow + 6) % 7] || [];
+    for (i = 0; i < ayer.length; i++) { if (ayer[i][1] > 1440 && n.min + 1440 < ayer[i][1]) { abierto = true; hasta = ayer[i][1] - 1440; } }
+    if (abierto) {
+      t = 'Abierto hasta ' + (hasta % 1440 === 0 ? 'medianoche' : 'las ' + hm(hasta));
+    } else {
+      t = 'Cerrado por hoy';
+      for (var d = 0; d < 8; d++) {
+        var tramos = H[(n.dow + d) % 7] || [], sig = null;
+        for (i = 0; i < tramos.length; i++) { if (d > 0 || tramos[i][0] > n.min) { sig = tramos[i][0]; break; } }
+        if (sig !== null) {
+          t = 'Cerrado. Abrimos ' + (d === 0 ? 'hoy' : d === 1 ? 'mañana' : 'el ' + DIAS[(n.dow + d) % 7]) + ' a las ' + hm(sig);
+          break;
+        }
+      }
+    }
+    document.querySelectorAll('[data-estado]').forEach(function (el) {
+      el.classList.toggle('abierto', abierto);
+      el.classList.toggle('cerrado', !abierto);
+      var s = el.querySelector('.txt'); if (s) s.textContent = t;
+    });
+    document.querySelectorAll('tr[data-dow]').forEach(function (tr) { tr.classList.toggle('hoy', +tr.getAttribute('data-dow') === n.dow); });
+    return { abierto: abierto, texto: t, dow: n.dow, min: n.min };
+  };
+})();
+
+estadoHorario(HORARIO);
+</script>
+</body>
+</html>
